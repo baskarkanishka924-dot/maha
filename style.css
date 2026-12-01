@@ -1,0 +1,729 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    overflow-x: hidden;
+    background: #a8e5ff;
+}
+
+/* FULL PICNIC WORLD */
+.picnic-world {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #8edbff 0%,
+            #d8f5ff 48%,
+            #9bdb85 49%,
+            #5ebd68 100%
+        );
+}
+
+/* SUN AND CLOUDS */
+.sun {
+    position: absolute;
+    top: 5%;
+    right: 13%;
+    font-size: clamp(45px, 7vw, 80px);
+    filter: drop-shadow(0 0 18px #ffe98a);
+    animation: sunGlow 3s infinite alternate;
+}
+
+.cloud {
+    position: absolute;
+    font-size: clamp(45px, 7vw, 85px);
+    animation: cloudMove 12s ease-in-out infinite alternate;
+}
+
+.cloud-a {
+    top: 7%;
+    left: 7%;
+}
+
+.cloud-b {
+    top: 20%;
+    left: 42%;
+    animation-delay: 2s;
+}
+
+.cloud-c {
+    top: 12%;
+    right: 4%;
+    animation-delay: 4s;
+}
+
+@keyframes sunGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes cloudMove {
+    from { transform: translateX(-10px); }
+    to { transform: translateX(20px); }
+}
+
+/* TREES */
+.tree {
+    position: absolute;
+    bottom: 28%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tree-left {
+    left: -2%;
+}
+
+.tree-right {
+    right: -2%;
+}
+
+.tree-top {
+    font-size: clamp(75px, 12vw, 145px);
+    position: relative;
+    z-index: 2;
+}
+
+.tree-trunk {
+    width: 25px;
+    height: 100px;
+    margin-top: -20px;
+    background: #95603b;
+    border-radius: 8px;
+}
+
+/* HILLS AND GRASS */
+.hills {
+    position: absolute;
+    bottom: 20%;
+    width: 120%;
+    height: 27%;
+    left: -10%;
+    background: #73c96d;
+    border-radius: 50% 50% 0 0;
+}
+
+/* FLOWERS */
+.garden-flowers {
+    position: absolute;
+    bottom: 24%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-size: clamp(18px, 3vw, 32px);
+}
+
+/* CHECKERED PICNIC BLANKET */
+.picnic-blanket {
+    position: absolute;
+    bottom: -5%;
+    left: -5%;
+    width: 110%;
+    height: 43%;
+    transform: rotate(-2deg);
+    border: 12px solid #fff5dc;
+    border-radius: 28px;
+
+    background-color: #fff;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 48px,
+            #ef7b8e 48px 96px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 48px,
+            #ef7b8e 48px 96px
+        );
+
+    background-size: 96px 96px;
+
+    box-shadow:
+        0 -8px 20px rgba(50, 100, 50, 0.15),
+        0 0 0 5px #f9d5a4;
+}
+
+.blanket-fringe {
+    position: absolute;
+    inset: 0;
+    border: 4px dashed rgba(255,255,255,0.8);
+    border-radius: 18px;
+}
+
+/* FULL BODY CARTOON FRIENDS */
+.cartoon-friends {
+    position: absolute;
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, 75%);
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+}
+
+.friend {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: friendBounce 3s infinite ease-in-out;
+}
+
+.friend-middle {
+    animation-delay: 0.5s;
+}
+
+.friend-right {
+    animation-delay: 1s;
+}
+
+.friend-head {
+    font-size: clamp(45px, 7vw, 75px);
+    z-index: 2;
+    line-height: 1;
+    filter: drop-shadow(0 4px 2px rgba(0,0,0,0.12));
+}
+
+.friend-body {
+    width: clamp(42px, 6vw, 65px);
+    height: clamp(55px, 8vw, 85px);
+    border: 4px solid rgba(255,255,255,0.8);
+    border-radius: 35px 35px 18px 18px;
+    margin-top: -3px;
+    position: relative;
+}
+
+.pink-body {
+    background: #ff9dbf;
+}
+
+.blue-body {
+    background: #218ed4;
+}
+
+.yellow-body {
+    background: #ffc85e;
+}
+
+.friend-legs {
+    display: flex;
+    gap: 7px;
+}
+
+.friend-legs span {
+    display: block;
+    width: 25px;
+    height: 24px;
+    background: #fff0d9;
+    border-radius: 50%;
+    border: 3px solid white;
+}
+
+@keyframes friendBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* PICNIC ACCESSORIES */
+.picnic-basket {
+    position: absolute;
+    bottom: 14%;
+    right: 13%;
+    font-size: clamp(40px, 6vw, 65px);
+}
+
+.balloons {
+    position: absolute;
+    bottom: 34%;
+    left: 10%;
+    font-size: clamp(35px, 5vw, 55px);
+    animation: friendBounce 3s infinite;
+}
+
+.butterflies {
+    position: absolute;
+    top: 38%;
+    right: 12%;
+    font-size: 30px;
+    animation: butterflyFly 6s infinite ease-in-out;
+}
+
+@keyframes butterflyFly {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-30px, -25px) rotate(12deg); }
+}
+
+/* PAGE LAYOUT */
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 30px 14px 100px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.page.active {
+    display: flex;
+    animation: pageAppear 0.6s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DECORATIVE SIGNBOARD */
+.welcome-sign,
+.birthday-board {
+    width: min(650px, 96%);
+    padding: 28px 22px;
+    text-align: center;
+    border: 7px solid #fff7dc;
+    border-radius: 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.96),
+            rgba(255,242,225,0.96)
+        );
+
+    box-shadow:
+        0 15px 0 rgba(194, 119, 82, 0.22),
+        0 20px 35px rgba(45, 89, 89, 0.22);
+
+    position: relative;
+}
+
+.welcome-sign::before,
+.birthday-board::before {
+    content: "✿";
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    color: #ed8eae;
+    font-size: 25px;
+}
+
+.welcome-sign::after,
+.birthday-board::after {
+    content: "✿";
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    color: #ed8eae;
+    font-size: 25px;
+}
+
+.big-character {
+    font-size: 55px;
+    margin: 5px 0 12px;
+    animation: characterWiggle 2s infinite ease-in-out;
+}
+
+@keyframes characterWiggle {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50% { transform: rotate(4deg) translateY(-7px); }
+}
+
+h1 {
+    color: #1685c5;
+    font-size: clamp(25px, 5vw, 36px);
+    margin-bottom: 14px;
+}
+
+h2 {
+    color: #e66b9c;
+    margin: 15px 0;
+}
+
+p {
+    color: #496c84;
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.date-ribbon {
+    display: inline-block;
+    background: #ffb6cb;
+    color: #8e4262;
+    padding: 10px 25px;
+    margin: 12px;
+    border: 3px dashed white;
+    border-radius: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.character-line {
+    font-size: 37px;
+    margin: 20px 0;
+}
+
+/* INPUTS */
+input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 14px auto;
+    padding: 14px;
+    border: 3px solid #c5e9f7;
+    border-radius: 18px;
+    outline: none;
+    font-size: 16px;
+    background: white;
+}
+
+input:focus {
+    border-color: #1685c5;
+}
+
+/* BUTTONS */
+button {
+    border: 0;
+    border-radius: 28px;
+    padding: 14px 25px;
+    margin: 12px 5px;
+    background: #269bd4;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #1473a7;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.06);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    color: #d83d69;
+}
+
+/* NO BUTTON */
+.answer-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    min-height: 110px;
+    position: relative;
+}
+
+.no-button {
+    background: #f18ba9;
+    box-shadow: 0 5px 0 #bd5878;
+}
+
+/* CAKE */
+.birthday-board {
+    max-width: 720px;
+}
+
+.cake-area {
+    width: min(350px, 100%);
+    margin: 20px auto;
+    position: relative;
+    line-height: 0;
+    overflow: visible;
+}
+
+.cake-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 5px solid white;
+    border-radius: 22px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Five flames */
+.candle {
+    position: absolute;
+    width: 7%;
+    height: 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.candle-one { left: 18.75%; top: 8.2%; }
+.candle-two { left: 30.7%; top: 6.5%; }
+.candle-three { left: 46.6%; top: 5.8%; }
+.candle-four { left: 62.5%; top: 8.5%; }
+.candle-five { left: 73.8%; top: 11.2%; }
+
+.flame {
+    width: 17px;
+    height: 27px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff8b0 0 18%,
+        #ffbd32 40%,
+        #ff6732 80%
+    );
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 0 15px 5px rgba(255,166,37,0.65);
+    animation: flicker 0.5s infinite alternate;
+    transition: 0.5s;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-5deg); }
+    to { transform: scale(1.15) rotate(5deg); }
+}
+
+.smoke {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+}
+
+.candles-out .flame {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.candles-out .smoke {
+    animation: smokeUp 1.2s ease forwards;
+}
+
+@keyframes smokeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(5px) scale(0.5);
+    }
+    35% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(1.3);
+    }
+}
+
+.countdown {
+    font-size: 65px;
+    color: #e66b9c;
+    font-weight: bold;
+    min-height: 80px;
+    margin: 8px;
+}
+
+.status {
+    color: #1685c5;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.cut-button {
+    background: #ed79a3;
+    box-shadow: 0 5px 0 #bd557b;
+}
+
+/* FOUR CAKE PIECES */
+.cake-split {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.cake-piece {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    border-radius: 18px;
+}
+
+.piece-one {
+    clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%);
+}
+
+.piece-two {
+    clip-path: polygon(50% 0, 100% 0, 100% 50%, 50% 50%);
+}
+
+.piece-three {
+    clip-path: polygon(0 50%, 50% 50%, 50% 100%, 0 100%);
+}
+
+.piece-four {
+    clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%);
+}
+
+.cake-split.animate .piece-one {
+    animation: pieceOne 1.5s forwards;
+}
+
+.cake-split.animate .piece-two {
+    animation: pieceTwo 1.5s forwards;
+}
+
+.cake-split.animate .piece-three {
+    animation: pieceThree 1.5s forwards;
+}
+
+.cake-split.animate .piece-four {
+    animation: pieceFour 1.5s forwards;
+}
+
+@keyframes pieceOne {
+    to { transform: translate(-30px, -25px) rotate(-7deg); }
+}
+
+@keyframes pieceTwo {
+    to { transform: translate(30px, -25px) rotate(7deg); }
+}
+
+@keyframes pieceThree {
+    to { transform: translate(-30px, 25px) rotate(7deg); }
+}
+
+@keyframes pieceFour {
+    to { transform: translate(30px, 25px) rotate(-7deg); }
+}
+
+/* GIFTS */
+.gift-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.gift {
+    width: 145px;
+    padding: 13px;
+    background: #fff2d7;
+    border: 4px solid white;
+    border-radius: 22px;
+    box-shadow: 0 7px 0 #e9b9a4;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gift:hover {
+    transform: translateY(-10px) rotate(-3deg);
+    background: #ffe3ed;
+}
+
+.gift img {
+    width: 100%;
+    height: 115px;
+    object-fit: contain;
+}
+
+.gift p {
+    color: #1685c5;
+    font-weight: bold;
+}
+
+/* CHOCOLATE REVEAL */
+.gift-reveal {
+    padding: 20px;
+    animation: pop 0.7s ease;
+}
+
+.gift-reveal img {
+    width: min(250px, 80%);
+    height: 220px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.15));
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.2) rotate(-10deg);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.12) rotate(5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .welcome-sign,
+    .birthday-board {
+        padding: 24px 13px;
+    }
+
+    .cartoon-friends {
+        width: 85%;
+        bottom: 27%;
+    }
+
+    .friend-head {
+        font-size: 43px;
+    }
+
+    .friend-body {
+        width: 40px;
+        height: 50px;
+    }
+
+    .picnic-blanket {
+        height: 38%;
+        background-size: 65px 65px;
+    }
+
+    .cake-area {
+        width: min(310px, 100%);
+    }
+
+    .gift {
+        width: 120px;
+    }
+
+    .gift img {
+        height: 95px;
+    }
+
+    .tree-top {
+        font-size: 75px;
+    }
+}

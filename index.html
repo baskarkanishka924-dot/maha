@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maha's Cartoon Picnic Birthday 💙</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FULL CARTOON PICNIC BACKGROUND -->
+    <div class="picnic-world">
+
+        <div class="sun">☀️</div>
+        <div class="cloud cloud-a">☁️</div>
+        <div class="cloud cloud-b">☁️</div>
+        <div class="cloud cloud-c">☁️</div>
+
+        <div class="tree tree-left">
+            <div class="tree-top">🌳</div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <div class="tree tree-right">
+            <div class="tree-top">🌳</div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <div class="hills"></div>
+
+        <div class="garden-flowers">
+            <span>🌼</span><span>🌷</span><span>🌻</span>
+            <span>🌸</span><span>🌼</span><span>🌷</span>
+            <span>🌻</span><span>🌸</span><span>🌼</span>
+        </div>
+
+        <!-- Picnic towel -->
+        <div class="picnic-blanket">
+            <div class="blanket-fringe"></div>
+        </div>
+
+        <!-- Cartoon friends -->
+        <div class="cartoon-friends">
+            <div class="friend friend-left">
+                <div class="friend-head">🐰</div>
+                <div class="friend-body pink-body"></div>
+                <div class="friend-legs">
+                    <span></span><span></span>
+                </div>
+            </div>
+
+            <div class="friend friend-middle">
+                <div class="friend-head">🐱</div>
+                <div class="friend-body blue-body"></div>
+                <div class="friend-legs">
+                    <span></span><span></span>
+                </div>
+            </div>
+
+            <div class="friend friend-right">
+                <div class="friend-head">🐻</div>
+                <div class="friend-body yellow-body"></div>
+                <div class="friend-legs">
+                    <span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="picnic-basket">🧺</div>
+        <div class="balloons">🎈🎈</div>
+        <div class="butterflies">🦋　🦋</div>
+    </div>
+
+
+    <!-- PAGE 1: LOGIN -->
+    <section class="page active" id="loginPage">
+        <div class="scene-content">
+            <div class="welcome-sign">
+                <div class="top-decoration">🌷 ✨ 🌷</div>
+                <div class="big-character">🐱💙</div>
+
+                <h1>Welcome to Maha's Birthday Picnic!</h1>
+
+                <p>A little magical surprise is waiting for you.</p>
+
+                <input id="username"
+                       type="text"
+                       placeholder="Enter your name">
+
+                <input id="password"
+                       type="password"
+                       placeholder="Enter password">
+
+                <button onclick="login()">Open Surprise 💌</button>
+
+                <p id="loginError" class="error"></p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PAGE 2: BIRTHDAY -->
+    <section class="page" id="birthdayPage">
+        <div class="scene-content">
+            <div class="welcome-sign">
+                <div class="big-character">🐱🎀💙</div>
+
+                <h1>What's Special Today?</h1>
+                <h2>It's Maha's Birthday! 🎂</h2>
+
+                <div class="date-ribbon">DECEMBER 1</div>
+
+                <p>
+                    A day filled with laughter, friendship,
+                    flowers and chocolate!
+                </p>
+
+                <div class="character-line">
+                    🐰　🐱　🐻　🐥
+                </div>
+
+                <button onclick="showPage('excitedPage')">
+                    Continue 🌸
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PAGE 3: EXCITEMENT -->
+    <section class="page" id="excitedPage">
+        <div class="scene-content">
+            <div class="welcome-sign">
+                <div class="big-character">🥳💙</div>
+
+                <h1>Are You Excited?</h1>
+                <p>Your birthday picnic is ready!</p>
+
+                <div class="character-line">
+                    🐱　🎈　🐰　🎁
+                </div>
+
+                <div class="answer-area">
+                    <button onclick="showPage('cakePage')">
+                        YES! 💖
+                    </button>
+
+                    <button id="noButton" class="no-button">
+                        NO 🙈
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PAGE 4: CAKE -->
+    <section class="page" id="cakePage">
+        <div class="scene-content">
+            <div class="birthday-board">
+
+                <div class="big-character">🐱🎂</div>
+                <h1>A Cake Just for You!</h1>
+                <p>Make a birthday wish, Maha! 🌟</p>
+
+                <div class="cake-area" id="cakeArea">
+
+                    <img src="images/cake.jfif"
+                         class="cake-image"
+                         alt="Doraemon birthday cake">
+
+                    <!-- Five candle flames -->
+                    <div class="candle candle-one">
+                        <div class="flame"></div>
+                        <div class="smoke">💨</div>
+                    </div>
+
+                    <div class="candle candle-two">
+                        <div class="flame"></div>
+                        <div class="smoke">💨</div>
+                    </div>
+
+                    <div class="candle candle-three">
+                        <div class="flame"></div>
+                        <div class="smoke">💨</div>
+                    </div>
+
+                    <div class="candle candle-four">
+                        <div class="flame"></div>
+                        <div class="smoke">💨</div>
+                    </div>
+
+                    <div class="candle candle-five">
+                        <div class="flame"></div>
+                        <div class="smoke">💨</div>
+                    </div>
+
+                    <!-- Cake pieces -->
+                    <div class="cake-split hidden" id="cakeSplit">
+                        <img src="images/cake.jfif"
+                             class="cake-piece piece-one" alt="">
+                        <img src="images/cake.jfif"
+                             class="cake-piece piece-two" alt="">
+                        <img src="images/cake.jfif"
+                             class="cake-piece piece-three" alt="">
+                        <img src="images/cake.jfif"
+                             class="cake-piece piece-four" alt="">
+                    </div>
+
+                </div>
+
+                <p id="candleInstruction">
+                    Let's celebrate with a countdown!
+                </p>
+
+                <div id="countdown" class="countdown"></div>
+
+                <button id="startCountdown"
+                        onclick="startCountdown()">
+                    Start Countdown 🎉
+                </button>
+
+                <p id="candleStatus" class="status">
+                    Waiting for the countdown...
+                </p>
+
+                <button id="cutCakeButton"
+                        class="cut-button hidden"
+                        onclick="cutCake()">
+                    Cut the Cake! 🍰
+                </button>
+
+                <button id="continueGiftButton"
+                        class="hidden"
+                        onclick="showPage('giftPage')">
+                    Let's Open Gifts! 🎁
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PAGE 5: GIFTS -->
+    <section class="page" id="giftPage">
+        <div class="scene-content">
+            <div class="welcome-sign gift-board">
+
+                <div class="big-character">🎁🐱🎀</div>
+
+                <h1>Three Little Surprises!</h1>
+                <p>Choose a gift box to open!</p>
+
+                <div class="gift-container">
+
+                    <div class="gift" onclick="openGift('kitkat')">
+                        <img src="images/gift1.jfif" alt="Gift one">
+                        <p>Gift 1</p>
+                    </div>
+
+                    <div class="gift" onclick="openGift('darkfantasy')">
+                        <img src="images/gift2.jfif" alt="Gift two">
+                        <p>Gift 2</p>
+                    </div>
+
+                    <div class="gift" onclick="openGift('dairymilk')">
+                        <img src="images/gift3.jfif" alt="Gift three">
+                        <p>Gift 3</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PAGE 6: CHOCOLATE REVEAL -->
+    <section class="page" id="revealPage">
+        <div class="scene-content">
+            <div class="welcome-sign">
+
+                <div class="big-character">🥳🐱💙</div>
+                <h1>Your Surprise Is Here!</h1>
+
+                <div class="gift-reveal">
+                    <img id="productImage" src=""
+                         alt="Chocolate surprise">
+
+                    <h2 id="productName"></h2>
+                </div>
+
+                <p>A little sweetness for your birthday! 🍫</p>
+
+                <button onclick="showPage('giftPage')">
+                    Back to Gifts 🎁
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
